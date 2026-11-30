@@ -1585,10 +1585,10 @@ button,input,select,textarea{font-family:inherit}
 .pj .jnh{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:clamp(80px,10vw,160px)}
 .pj .jnh-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;background:#000}
 .pj .jnh-track{display:flex;height:82svh;padding:0 calc(var(--gutter) - 24px);will-change:transform}
-.pj .jnh-item{position:relative;flex:0 0 auto;height:100%;padding:0 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.pj .jnh-media{position:relative;height:calc(100% - 96px);min-height:0}
+.pj .jnh-item{position:relative;flex:0 0 auto;height:100%;padding:0 24px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
+.pj .jnh-media{position:relative;flex:0 0 auto;height:calc(100% - 96px);min-height:0}
 .pj .jnh-item video,.pj .jnh-item img{display:block;height:100%;width:auto;aspect-ratio:16/9;max-width:none;object-fit:contain;background:#0b0b0b}
-.pj .jnh-cap{width:0;min-width:min(100%,520px);margin:18px 0 0;font-size:13px;line-height:1.65;color:rgba(255,255,255,.62);word-break:keep-all}
+.pj .jnh-cap{width:0;min-width:min(100%,520px);height:78px;overflow:hidden;margin:18px 0 0;font-size:13px;line-height:1.65;color:rgba(255,255,255,.62);word-break:keep-all}
 .pj .jnh-cap b{display:block;margin-bottom:4px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#fff}
 .pj .p-title.two{font-size:clamp(34px,6.95vw,132px);letter-spacing:-.04em;line-height:1.08;white-space:nowrap;text-transform:uppercase}
 .pj .p-title.two + .p-sub{margin-top:28px}
@@ -1794,12 +1794,12 @@ const PROJECTS = { ai: [
     hero: { src:'jennie_intro.png', r:'', cap:'', ar:.5625 }, heroFit:true, noHero:true, brand:'JENNIE [Ruby]', twoLine:true,
     blocks:[
       { t:'jnh', items:[
-        ['jennie1.mp4', 0, 'Cover', '커버 이미지는 앨범 이름인 루비랑 기존 앨범의 메인 컬러인 레드에서 가져와서, 체리 모양 보석을 중심으로 비주얼로 표현했습니다. 이미지와 모션은 Seedream과 Kling AI로 만들었습니다.'],
-        ['jennie2.png', 0, 'Typo Archive', '타이포는 노래가 가진 분위기를 담는 방향으로 디자인했습니다. 타이포가 모여 있는 이미지도 제니의 실제 착장을 그대로 옮겨서 AI로 만들었습니다.'],
-        ['jennie3.mp4', 1, 'ZEN', '가사랑 멜로디, 뮤직비디오에 불교적인 요소가 많아서 무게감 있고 전통적인 느낌이 나게 만들되, 너무 올드해 보이지 않도록 크롬하츠 폰트를 변형해서 만들었습니다.'],
-        ['jennie4.mp4', 1, 'Love Hangover', '부드럽고 나른한 멜로디에 로맨틱 코미디 같은 가사가 특징인 노래라, 사랑스러움이 느껴지는 요소들을 세리프체랑 같이 배치해서 작업했습니다.'],
-        ['jennie5.mp4', 1, 'Extral', '멜로디랑 뮤직비디오가 힙한 곡이라, 타이포도 영하고 힙한 느낌으로 만들었습니다.'],
-        ['jennie6.mp4', 1, '서울시티', '서울을 담은 곡이라 타이포도 한글로 만들었고, 동시에 얇은 서체를 이용해서 노래가 가진 몽환적인 분위기도 표현하고자 했습니다.']] },
+        ['jennie1.mp4', 0, 'Key Visual', '앨범명 Ruby와 키 컬러 레드에서 출발해, 루비와 닮은 체리에 포크를 더해 단순한 보석이 아닌 기억에 남는 비주얼로 풀어냈습니다.'],
+        ['jennie2.png', 0, 'Typo Archive', '곡마다 다른 무드를 타이포로 풀어낸 아카이브입니다. 제니의 실제 착장을 옮겨 AI 이미지로 연출했습니다.'],
+        ['jennie3.mp4', 1, 'ZEN', '불교적인 가사와 멜로디, 뮤직비디오에서 오는 무게감을 담되, 크롬하츠 폰트를 변형해 올드하지 않게 풀었습니다.'],
+        ['jennie4.mp4', 1, 'Love Hangover', '부드럽고 나른한 멜로디와 로맨틱 코미디 같은 가사를, 세리프체와 사랑스러운 디자인 요소를 함께 배치해 표현했습니다.'],
+        ['jennie5.mp4', 1, 'Extral', '힙한 사운드와 영상 무드에 맞춰 영하고 힙한 레터링으로 구성했습니다.'],
+        ['jennie6.mp4', 1, 'Seoul City', '서울을 담은 곡인 만큼 한글로 레터링하고, 얇은 획으로 곡이 가진 몽환적인 무드를 담고자 했습니다.']] },
     ],
   },
   {
