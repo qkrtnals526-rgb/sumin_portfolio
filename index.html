@@ -1585,15 +1585,18 @@ button,input,select,textarea{font-family:inherit}
 .pj .jnh{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:clamp(80px,10vw,160px)}
 .pj .jnh-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;background:#000}
 .pj .jnh-track{display:flex;height:82svh;padding:0 calc(var(--gutter) - 24px);will-change:transform}
-.pj .jnh-item{position:relative;flex:0 0 auto;height:100%;padding:0 24px;display:flex;align-items:center}
+.pj .jnh-item{position:relative;flex:0 0 auto;height:100%;padding:0 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.pj .jnh-media{position:relative;height:calc(100% - 96px);min-height:0}
 .pj .jnh-item video,.pj .jnh-item img{display:block;height:100%;width:auto;aspect-ratio:16/9;max-width:none;object-fit:contain;background:#0b0b0b}
+.pj .jnh-cap{width:0;min-width:min(100%,520px);margin:18px 0 0;font-size:13px;line-height:1.65;color:rgba(255,255,255,.62);word-break:keep-all}
+.pj .jnh-cap b{display:block;margin-bottom:4px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#fff}
 .pj .p-title.two{font-size:clamp(34px,6.95vw,132px);letter-spacing:-.04em;line-height:1.08;white-space:nowrap;text-transform:uppercase}
 .pj .p-title.two + .p-sub{margin-top:28px}
 @media (max-width:760px){ .pj .p-title.two{white-space:normal} }
-.pj .jnh-mute{position:absolute;top:16px;right:40px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.pj .jnh-mute{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
 .pj .jnh-mute:hover{background:rgba(0,0,0,.75)}.pj .jnh-mute:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .pj .jnh-mute svg{width:18px;height:18px}.pj .jnh-mute .i-on{display:none}.pj .jnh-mute.on .i-on{display:block}.pj .jnh-mute.on .i-off{display:none}
-@media (max-width:760px){ .pj .jnh-track{height:46svh} .pj .jnh-item{padding:0 10px} .pj .jnh-mute{right:20px;top:10px} }
+@media (max-width:760px){ .pj .jnh-track{height:62svh} .pj .jnh-item{padding:0 10px} .pj .jnh-media{height:calc(100% - 120px)} .pj .jnh-cap{font-size:12px;margin-top:12px} .pj .jnh-mute{right:10px;top:10px} }
 .pj .csx{width:100vw;margin-left:calc(50% - 50vw);background:#161616}
 .pj .cs-row{overflow:hidden}
 .pj .cs-in{width:min(1398px,97vw);margin:0 auto}  /* 이미지 속 창·카드 끝(167~3433/3600)이 페이지 본문 칸 1268 폭에 맞도록 */
@@ -1790,7 +1793,13 @@ const PROJECTS = { ai: [
     meta:[['Date','2026.09.04'],['Contribution','100%'],['Tools','Figma, Higgsfield AI, After Effects'],['Contribution','100%']],
     hero: { src:'jennie_intro.png', r:'', cap:'', ar:.5625 }, heroFit:true, noHero:true, brand:'JENNIE [Ruby]', twoLine:true,
     blocks:[
-      { t:'jnh', items:[['jennie1.mp4'], ['jennie2.png'], ['jennie3.mp4', 1], ['jennie4.mp4', 1], ['jennie5.mp4', 1], ['jennie6.mp4', 1]] },
+      { t:'jnh', items:[
+        ['jennie1.mp4', 0, 'Cover', '커버 이미지는 앨범 이름인 루비랑 기존 앨범의 메인 컬러인 레드에서 가져와서, 체리 모양 보석을 중심으로 비주얼로 표현했습니다. 이미지와 모션은 Seedream과 Kling AI로 만들었습니다.'],
+        ['jennie2.png', 0, 'Typo Archive', '타이포는 노래가 가진 분위기를 담는 방향으로 디자인했습니다. 타이포가 모여 있는 이미지도 제니의 실제 착장을 그대로 옮겨서 AI로 만들었습니다.'],
+        ['jennie3.mp4', 1, 'ZEN', '가사랑 멜로디, 뮤직비디오에 불교적인 요소가 많아서 무게감 있고 전통적인 느낌이 나게 만들되, 너무 올드해 보이지 않도록 크롬하츠 폰트를 변형해서 만들었습니다.'],
+        ['jennie4.mp4', 1, 'Love Hangover', '부드럽고 나른한 멜로디에 로맨틱 코미디 같은 가사가 특징인 노래라, 사랑스러움이 느껴지는 요소들을 세리프체랑 같이 배치해서 작업했습니다.'],
+        ['jennie5.mp4', 1, 'Extral', '멜로디랑 뮤직비디오가 힙한 곡이라, 타이포도 영하고 힙한 느낌으로 만들었습니다.'],
+        ['jennie6.mp4', 1, '서울시티', '서울을 담은 곡이라 타이포도 한글로 만들었고, 동시에 얇은 서체를 이용해서 노래가 가진 몽환적인 분위기도 표현하고자 했습니다.']] },
     ],
   },
   {
@@ -2590,9 +2599,9 @@ const SAFARI = /^((?!chrome|chromium|crios|fxios|android|edg).)*safari/i.test(na
 const MUTE_SVG = '<svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a9 9 0 0 1 0 12"/></svg>';
 function jnhHTML(b){
   return `<section class="jnh" aria-label="JENNIE Ruby 작업물"><div class="jnh-pin"><div class="jnh-track">
-    ${b.items.map(([src, snd]) => `<div class="jnh-item">${/\.mp4$/.test(src)
+    ${b.items.map(([src, snd, cap, txt]) => `<div class="jnh-item"><div class="jnh-media">${/\.mp4$/.test(src)
       ? `<video src="${src}" muted loop playsinline preload="metadata"></video>${snd ? `<button class="jnh-mute" type="button" aria-label="소리 켜기">${MUTE_SVG}</button>` : ''}`
-      : `<img src="${src}" alt="" loading="lazy">`}</div>`).join('')}
+      : `<img src="${src}" alt="" loading="lazy">`}</div>${txt ? `<p class="jnh-cap"><b>${cap}</b>${txt}</p>` : ''}</div>`).join('')}
   </div></div></section>`;
 }
 function jnhFrame(pj, vh){
